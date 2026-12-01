@@ -1,0 +1,155 @@
+/* ==========================================================================
+   css/dynamo-tokens.css
+   Design System Dynamo — Bootstrap 5.3 SaaS Dark-Navy Theme
+   ========================================================================== */
+
+:root,
+[data-bs-theme="dark"] {
+    --dynamo-bg-canvas: #070b14;
+    --dynamo-bg-surface: #0f172a;
+    --dynamo-bg-elevated: #1e293b;
+    --dynamo-border-subtle: rgba(148, 163, 184, 0.16);
+    --dynamo-accent-orange: #f97316;
+    --dynamo-accent-orange-hover: #ea580c;
+    --dynamo-accent-cyan: #06b6d4;
+    --dynamo-text-primary: #f8fafc;
+    --dynamo-text-secondary: #94a3b8;
+
+    /* Bootstrap 5.3 Native CSS Variables */
+    --bs-body-bg: var(--dynamo-bg-canvas);
+    --bs-body-color: var(--dynamo-text-primary);
+    --bs-secondary-color: var(--dynamo-text-secondary);
+    --bs-tertiary-bg: var(--dynamo-bg-surface);
+    --bs-border-color: var(--dynamo-border-subtle);
+    --bs-primary: var(--dynamo-accent-orange);
+    --bs-primary-rgb: 249, 115, 22;
+    --bs-info: var(--dynamo-accent-cyan);
+    --bs-info-rgb: 6, 182, 212;
+    --bs-link-color: var(--dynamo-accent-cyan);
+    --bs-link-hover-color: #22d3ee;
+    --bs-card-bg: var(--dynamo-bg-surface);
+    --bs-card-border-color: var(--dynamo-border-subtle);
+    --bs-body-font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background-color: var(--dynamo-bg-canvas);
+    color: var(--dynamo-text-primary);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6,
+.dynamo-heading,
+.dynamo-score {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    letter-spacing: -0.02em;
+}
+
+.tabular-nums,
+.table td,
+.table th,
+.dynamo-score {
+    font-variant-numeric: tabular-nums;
+}
+
+.dynamo-navbar {
+    background: rgba(15, 23, 42, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--dynamo-border-subtle);
+}
+
+.dynamo-card {
+    background-color: var(--dynamo-bg-surface);
+    border: 1px solid var(--dynamo-border-subtle);
+    border-radius: 0.875rem;
+}
+
+.dynamo-kpi-card {
+    background: linear-gradient(145deg, rgba(15, 23, 42, 0.98), rgba(30, 41, 59, 0.72));
+    border: 1px solid var(--dynamo-border-subtle);
+    border-radius: 0.875rem;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.dynamo-kpi-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(249, 115, 22, 0.45);
+}
+
+.btn-dynamo {
+    background-color: var(--dynamo-accent-orange);
+    border-color: var(--dynamo-accent-orange);
+    color: #070b14;
+    font-weight: 600;
+}
+
+.btn-dynamo:hover,
+.btn-dynamo:focus {
+    background-color: var(--dynamo-accent-orange-hover);
+    border-color: var(--dynamo-accent-orange-hover);
+    color: #ffffff;
+}
+
+.text-dynamo-orange {
+    color: var(--dynamo-accent-orange) !important;
+}
+
+.text-dynamo-cyan {
+    color: var(--dynamo-accent-cyan) !important;
+}
+
+/* Sidebar SaaS (.offcanvas-lg) */
+@media (min-width: 992px) {
+    .dynamo-sidebar {
+        width: 250px;
+        flex-shrink: 0;
+        background-color: var(--dynamo-bg-surface);
+        border-right: 1px solid var(--dynamo-border-subtle);
+    }
+}
+
+.dynamo-sidebar .nav-link {
+    color: var(--dynamo-text-secondary);
+    border-radius: 0.5rem;
+    padding: 0.55rem 0.85rem;
+    font-weight: 500;
+}
+
+.dynamo-sidebar .nav-link:hover,
+.dynamo-sidebar .nav-link.active {
+    background-color: rgba(249, 115, 22, 0.14);
+    color: var(--dynamo-accent-orange);
+}
+
+/* Chaveamento Mata-Mata em CSS Puro */
+.dynamo-bracket {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    align-items: center;
+}
+
+.dynamo-bracket-round {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.dynamo-match-node {
+    background-color: var(--dynamo-bg-surface);
+    border: 1px solid var(--dynamo-border-subtle);
+    border-left: 3px solid var(--dynamo-accent-orange);
+    border-radius: 0.75rem;
+    padding: 0.85rem 1rem;
+}
+
+.dynamo-match-node.is-final {
+    border-left-color: var(--dynamo-accent-cyan);
+    box-shadow: 0 0 0 1px rgba(6, 182, 212, 0.25);
+}
+
+/* Consola de Súmula 1-clique */
+.dynamo-sumula-btn {
+    min-height: 44px;
+    font-weight: 600;
+}

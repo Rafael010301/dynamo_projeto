@@ -41,9 +41,9 @@ require_once __DIR__ . '/includes/header.php';
             <div class="card-body p-4">
                 <form method="POST" action="<?= $baseUrl ?>/app/controllers/AuthController.php?action=login" autocomplete="off">
                     <div class="mb-3">
-                        <label for="email" class="form-label fw-semibold text-dark">E-mail Institucional</label>
+                        <label for="email" class="form-label fw-semibold text-body">E-mail Institucional</label>
                         <div class="input-group">
-                            <span class="input-group-text bg-light text-muted border-end-0">
+                            <span class="input-group-text bg-body-secondary text-body-secondary border-end-0">
                                 <i class="bi bi-envelope-at"></i>
                             </span>
                             <input type="email" class="form-control border-start-0 ps-0" id="email" name="email" placeholder="seu.email@copa.com" required autofocus>
@@ -51,9 +51,9 @@ require_once __DIR__ . '/includes/header.php';
                     </div>
 
                     <div class="mb-4">
-                        <label for="senha" class="form-label fw-semibold text-dark">Senha de Acesso</label>
+                        <label for="senha" class="form-label fw-semibold text-body">Senha de Acesso</label>
                         <div class="input-group">
-                            <span class="input-group-text bg-light text-muted border-end-0">
+                            <span class="input-group-text bg-body-secondary text-body-secondary border-end-0">
                                 <i class="bi bi-key"></i>
                             </span>
                             <input type="password" class="form-control border-start-0 ps-0" id="senha" name="senha" placeholder="••••••••" required>
@@ -66,19 +66,19 @@ require_once __DIR__ . '/includes/header.php';
                 </form>
 
                 <div class="text-center mt-3">
-                    <a href="<?= $baseUrl ?>/index.php" class="text-decoration-none small text-muted">
+                    <a href="<?= $baseUrl ?>/index.php" class="text-decoration-none small text-body-secondary">
                         <i class="bi bi-arrow-left me-1"></i>Voltar para a Página Inicial
                     </a>
                 </div>
             </div>
 
             <!-- Dica de Acesso Padrão -->
-            <div class="card-footer bg-light p-3 text-center border-top">
-                <small class="text-muted d-block fw-semibold mb-1">Credenciais Demonstrativas:</small>
-                <div class="small text-muted">
+            <div class="card-footer bg-body-secondary p-3 text-center border-top">
+                <small class="text-body-secondary d-block fw-semibold mb-1">Credenciais Demonstrativas:</small>
+                <div class="small text-body-secondary">
                     <span class="badge bg-secondary me-1">Organizador:</span> <code>admin@copa.com</code> / <code>admin123</code>
                 </div>
-                <div class="small text-muted mt-1">
+                <div class="small text-body-secondary mt-1">
                     <span class="badge bg-secondary me-1">Mesário:</span> <code>mesario@copa.com</code> / <code>mesario123</code>
                 </div>
             </div>

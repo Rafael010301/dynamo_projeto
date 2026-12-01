@@ -56,17 +56,24 @@ class EquipeModel
         $sql = "INSERT INTO equipes (edicao_id, turma, nome, grupo, cor_uniforme, situacao) 
                 VALUES (:edicao_id, :turma, :nome, :grupo, :cor_uniforme, :situacao)";
 
-        $stmt = $this->db->prepare($sql);
-        $stmt->bindValue(':edicao_id', $edicaoId, PDO::PARAM_INT);
-        $stmt->bindValue(':turma', $turma, PDO::PARAM_STR);
-        $stmt->bindValue(':nome', $nome, PDO::PARAM_STR);
-        $stmt->bindValue(':grupo', $grupo, $grupo !== null ? PDO::PARAM_STR : PDO::PARAM_NULL);
-        $stmt->bindValue(':cor_uniforme', $corUniforme, PDO::PARAM_STR);
-        $stmt->bindValue(':situacao', $situacao, PDO::PARAM_STR);
+        try {
+            $stmt = $this->db->prepare($sql);
+            $stmt->bindValue(':edicao_id', $edicaoId, PDO::PARAM_INT);
+            $stmt->bindValue(':turma', $turma, PDO::PARAM_STR);
+            $stmt->bindValue(':nome', $nome, PDO::PARAM_STR);
+            $stmt->bindValue(':grupo', $grupo, $grupo !== null ? PDO::PARAM_STR : PDO::PARAM_NULL);
+            $stmt->bindValue(':cor_uniforme', $corUniforme, PDO::PARAM_STR);
+            $stmt->bindValue(':situacao', $situacao, PDO::PARAM_STR);
 
-        $stmt->execute();
+            $stmt->execute();
 
-        return (int)$this->db->lastInsertId();
+            return (int)$this->db->lastInsertId();
+        } catch (PDOException $e) {
+            if ($e->getCode() === '23000') {
+                throw new RuntimeException("Já existe uma equipe com este nome nesta edição ou a edição informada é inválida.");
+            }
+            throw $e;
+        }
     }
 
     /**
@@ -279,10 +286,17 @@ class EquipeModel
         }
 
         $sql = "DELETE FROM equipes WHERE id = :id";
-        $stmt = $this->db->prepare($sql);
-        $stmt->bindValue(':id', $id, PDO::PARAM_INT);
+        try {
+            $stmt = $this->db->prepare($sql);
+            $stmt->bindValue(':id', $id, PDO::PARAM_INT);
 
-        return $stmt->execute();
+            return $stmt->execute();
+        } catch (PDOException $e) {
+            if ($e->getCode() === '23000') {
+                throw new RuntimeException("Não é possível excluir a equipe porque ela possui registros vinculados (ON DELETE RESTRICT).");
+            }
+            throw $e;
+        }
     }
 
     /**

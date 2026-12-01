@@ -32,7 +32,7 @@ if ($edicaoId > 0) {
     $stmtEq->execute([':id' => $edicaoId]);
     $totalEquipes = (int)$stmtEq->fetchColumn();
 
-    $stmtJog = $db->prepare("SELECT COUNT(*) FROM jogadores WHERE edicao_id = :id AND situacao = 'ativo'");
+    $stmtJog = $db->prepare("SELECT COUNT(*) FROM jogadores j INNER JOIN equipes e ON j.equipe_id = e.id WHERE e.edicao_id = :id AND j.situacao = 'ativo'");
     $stmtJog->execute([':id' => $edicaoId]);
     $totalJogadores = (int)$stmtJog->fetchColumn();
 
@@ -70,10 +70,10 @@ if ($edicaoId > 0) {
 
 <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
     <div>
-        <h2 class="h3 fw-bold text-dark mb-1">
+        <h2 class="h3 fw-bold text-body mb-1">
             <i class="bi bi-speedometer2 text-primary me-2"></i>Painel do Organizador
         </h2>
-        <p class="text-muted mb-0">
+        <p class="text-body-secondary mb-0">
             <?= $edicaoAtiva ? htmlspecialchars($edicaoAtiva['nome'], ENT_QUOTES, 'UTF-8') . " (" . $edicaoAtiva['ano'] . ")" : "Nenhuma edição ativa no momento" ?>
         </p>
     </div>
@@ -98,7 +98,7 @@ if ($edicaoId > 0) {
                         <h4 class="fw-bold mb-0 mt-1"><?= $edicaoAtiva ? $edicaoAtiva['ano'] : '—' ?></h4>
                         <small class="text-white-50"><?= $edicaoAtiva ? 'Formato: Grupos + Mata' : 'Inativa' ?></small>
                     </div>
-                    <div class="bg-white bg-opacity-25 p-3 rounded-circle">
+                    <div class="bg-body-tertiary bg-opacity-25 p-3 rounded-circle">
                         <i class="bi bi-trophy-fill fs-3 text-warning"></i>
                     </div>
                 </div>
@@ -111,11 +111,11 @@ if ($edicaoId > 0) {
             <div class="card-body">
                 <div class="d-flex justify-content-between align-items-center">
                     <div>
-                        <span class="text-muted small fw-semibold text-uppercase">Equipes Ativas</span>
-                        <h3 class="fw-bold text-dark mb-0 mt-1"><?= $totalEquipes ?></h3>
+                        <span class="text-body-secondary small fw-semibold text-uppercase">Equipes Ativas</span>
+                        <h3 class="fw-bold text-body mb-0 mt-1"><?= $totalEquipes ?></h3>
                         <small class="text-success"><i class="bi bi-people me-1"></i><?= $totalJogadores ?> atletas inscritos</small>
                     </div>
-                    <div class="bg-light p-3 rounded-circle text-primary">
+                    <div class="bg-body-secondary p-3 rounded-circle text-primary">
                         <i class="bi bi-shield-fill-check fs-3"></i>
                     </div>
                 </div>
@@ -128,11 +128,11 @@ if ($edicaoId > 0) {
             <div class="card-body">
                 <div class="d-flex justify-content-between align-items-center">
                     <div>
-                        <span class="text-muted small fw-semibold text-uppercase">Jogos Agendados</span>
-                        <h3 class="fw-bold text-dark mb-0 mt-1"><?= $partidasAgendadas ?></h3>
+                        <span class="text-body-secondary small fw-semibold text-uppercase">Jogos Agendados</span>
+                        <h3 class="fw-bold text-body mb-0 mt-1"><?= $partidasAgendadas ?></h3>
                         <small class="text-info"><i class="bi bi-play-circle me-1"></i><?= $partidasAndamento ?> ao vivo</small>
                     </div>
-                    <div class="bg-light p-3 rounded-circle text-info">
+                    <div class="bg-body-secondary p-3 rounded-circle text-info">
                         <i class="bi bi-calendar2-event fs-3"></i>
                     </div>
                 </div>
@@ -145,11 +145,11 @@ if ($edicaoId > 0) {
             <div class="card-body">
                 <div class="d-flex justify-content-between align-items-center">
                     <div>
-                        <span class="text-muted small fw-semibold text-uppercase">Jogos Concluídos</span>
-                        <h3 class="fw-bold text-dark mb-0 mt-1"><?= $partidasEncerradas ?></h3>
-                        <small class="text-muted"><?= $totalPartidas ?> partidas no total</small>
+                        <span class="text-body-secondary small fw-semibold text-uppercase">Jogos Concluídos</span>
+                        <h3 class="fw-bold text-body mb-0 mt-1"><?= $partidasEncerradas ?></h3>
+                        <small class="text-body-secondary"><?= $totalPartidas ?> partidas no total</small>
                     </div>
-                    <div class="bg-light p-3 rounded-circle text-success">
+                    <div class="bg-body-secondary p-3 rounded-circle text-success">
                         <i class="bi bi-check-circle-fill fs-3"></i>
                     </div>
                 </div>
@@ -162,15 +162,15 @@ if ($edicaoId > 0) {
     <!-- Coluna da Esquerda: Partidas Recentes e Agendadas -->
     <div class="col-lg-7">
         <div class="card border-0 shadow-sm h-100">
-            <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
-                <h5 class="fw-bold mb-0 text-dark">
+            <div class="card-header bg-body-tertiary py-3 d-flex justify-content-between align-items-center">
+                <h5 class="fw-bold mb-0 text-body">
                     <i class="bi bi-calendar3 me-2 text-primary"></i>Quadro de Partidas Recentes
                 </h5>
                 <a href="<?= $baseUrl ?>/admin/partidas.php" class="btn btn-sm btn-link text-decoration-none">Ver Todas &raquo;</a>
             </div>
             <div class="card-body p-0">
                 <?php if (empty($partidasRecentes)): ?>
-                    <div class="p-4 text-center text-muted">
+                    <div class="p-4 text-center text-body-secondary">
                         <i class="bi bi-calendar-x fs-1 d-block mb-2 text-secondary"></i>
                         Nenhuma partida agendada até o momento.
                         <div class="mt-2">
@@ -194,13 +194,13 @@ if ($edicaoId > 0) {
                                     <tr>
                                         <td class="small">
                                             <span class="fw-semibold d-block"><?= date('d/m/Y', strtotime($p['data'])) ?></span>
-                                            <span class="text-muted"><?= substr($p['horario'], 0, 5) ?> &bull; Quadra <?= $p['quadra'] ?></span>
+                                            <span class="text-body-secondary"><?= substr($p['horario'], 0, 5) ?> &bull; Quadra <?= $p['quadra'] ?></span>
                                         </td>
                                         <td>
-                                            <span class="fw-semibold text-dark"><?= htmlspecialchars($p['equipe_casa_nome'], ENT_QUOTES, 'UTF-8') ?></span>
-                                            <span class="text-muted small">vs</span>
-                                            <span class="fw-semibold text-dark"><?= htmlspecialchars($p['equipe_visitante_nome'], ENT_QUOTES, 'UTF-8') ?></span>
-                                            <div class="small text-muted">Fase: <?= ucfirst($p['fase']) ?> <?= $p['grupo'] ? "(Gr. {$p['grupo']})" : '' ?></div>
+                                            <span class="fw-semibold text-body"><?= htmlspecialchars($p['equipe_casa_nome'], ENT_QUOTES, 'UTF-8') ?></span>
+                                            <span class="text-body-secondary small">vs</span>
+                                            <span class="fw-semibold text-body"><?= htmlspecialchars($p['equipe_visitante_nome'], ENT_QUOTES, 'UTF-8') ?></span>
+                                            <div class="small text-body-secondary">Fase: <?= ucfirst($p['fase']) ?> <?= $p['grupo'] ? "(Gr. {$p['grupo']})" : '' ?></div>
                                         </td>
                                         <td class="text-center fw-bold">
                                             <?php if ($p['status'] === 'agendada'): ?>
@@ -208,7 +208,7 @@ if ($edicaoId > 0) {
                                             <?php else: ?>
                                                 <span class="fs-6"><?= $p['gols_casa'] ?> - <?= $p['gols_visitante'] ?></span>
                                                 <?php if ($p['placar_casa_7m'] !== null): ?>
-                                                    <div class="small text-muted">(7m: <?= $p['placar_casa_7m'] ?>-<?= $p['placar_visitante_7m'] ?>)</div>
+                                                    <div class="small text-body-secondary">(7m: <?= $p['placar_casa_7m'] ?>-<?= $p['placar_visitante_7m'] ?>)</div>
                                                 <?php endif; ?>
                                             <?php endif; ?>
                                         </td>
@@ -240,13 +240,13 @@ if ($edicaoId > 0) {
     <div class="col-lg-5">
         <!-- Grupo A -->
         <div class="card border-0 shadow-sm mb-4">
-            <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
-                <h6 class="fw-bold mb-0 text-dark"><i class="bi bi-trophy text-warning me-2"></i>Líderes Grupo A</h6>
+            <div class="card-header bg-body-tertiary py-3 d-flex justify-content-between align-items-center">
+                <h6 class="fw-bold mb-0 text-body"><i class="bi bi-trophy text-warning me-2"></i>Líderes Grupo A</h6>
                 <a href="<?= $baseUrl ?>/classificacao.php" class="small text-decoration-none">Classificação Completa &raquo;</a>
             </div>
             <div class="card-body p-0">
                 <?php if (empty($classificacaoGrupoA)): ?>
-                    <p class="text-muted p-3 mb-0 small text-center">Nenhuma equipe pontuou ainda no Grupo A.</p>
+                    <p class="text-body-secondary p-3 mb-0 small text-center">Nenhuma equipe pontuou ainda no Grupo A.</p>
                 <?php else: ?>
                     <table class="table table-sm table-striped align-middle mb-0 text-center small">
                         <thead class="table-light">
@@ -279,13 +279,13 @@ if ($edicaoId > 0) {
 
         <!-- Grupo B -->
         <div class="card border-0 shadow-sm">
-            <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
-                <h6 class="fw-bold mb-0 text-dark"><i class="bi bi-trophy text-info me-2"></i>Líderes Grupo B</h6>
+            <div class="card-header bg-body-tertiary py-3 d-flex justify-content-between align-items-center">
+                <h6 class="fw-bold mb-0 text-body"><i class="bi bi-trophy text-info me-2"></i>Líderes Grupo B</h6>
                 <a href="<?= $baseUrl ?>/classificacao.php" class="small text-decoration-none">Classificação Completa &raquo;</a>
             </div>
             <div class="card-body p-0">
                 <?php if (empty($classificacaoGrupoB)): ?>
-                    <p class="text-muted p-3 mb-0 small text-center">Nenhuma equipe pontuou ainda no Grupo B.</p>
+                    <p class="text-body-secondary p-3 mb-0 small text-center">Nenhuma equipe pontuou ainda no Grupo B.</p>
                 <?php else: ?>
                     <table class="table table-sm table-striped align-middle mb-0 text-center small">
                         <thead class="table-light">

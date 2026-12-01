@@ -64,10 +64,10 @@ if ($edicaoId > 0) {
 
 <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
     <div>
-        <h2 class="h3 fw-bold text-dark mb-1">
+        <h2 class="h3 fw-bold text-body mb-1">
             <i class="bi bi-shield-shaded text-primary me-2"></i>Equipes & Elencos Oficiais
         </h2>
-        <p class="text-muted mb-0">Conheça as turmas participantes e a escalação completa de cada time.</p>
+        <p class="text-body-secondary mb-0">Conheça as turmas participantes e a escalação completa de cada time.</p>
     </div>
 
     <!-- Seletor de Edição e Grupo -->
@@ -94,7 +94,7 @@ if ($edicaoId > 0) {
 
 <?php if (empty($equipes)): ?>
     <div class="card border-0 shadow-sm">
-        <div class="card-body p-5 text-center text-muted">
+        <div class="card-body p-5 text-center text-body-secondary">
             <i class="bi bi-shield-slash fs-1 d-block mb-2 text-secondary"></i>
             Nenhuma equipe ativa cadastrada para a seleção atual.
         </div>
@@ -105,31 +105,31 @@ if ($edicaoId > 0) {
             <?php $elenco = $jogadoresPorEquipe[(int)$eq['id']] ?? []; ?>
             <div class="col-lg-6">
                 <div class="card border-0 shadow-sm h-100 overflow-hidden">
-                    <div class="card-header bg-white py-3 border-bottom d-flex justify-content-between align-items-center">
+                    <div class="card-header bg-body-tertiary py-3 border-bottom d-flex justify-content-between align-items-center">
                         <div>
-                            <h5 class="fw-bold text-dark mb-0"><?= htmlspecialchars($eq['nome'], ENT_QUOTES, 'UTF-8') ?></h5>
-                            <small class="text-muted"><i class="bi bi-mortarboard me-1"></i><?= htmlspecialchars($eq['turma'], ENT_QUOTES, 'UTF-8') ?></small>
+                            <h5 class="fw-bold text-body mb-0"><?= htmlspecialchars($eq['nome'], ENT_QUOTES, 'UTF-8') ?></h5>
+                            <small class="text-body-secondary"><i class="bi bi-mortarboard me-1"></i><?= htmlspecialchars($eq['turma'], ENT_QUOTES, 'UTF-8') ?></small>
                         </div>
                         <div class="text-end">
                             <?php if ($eq['grupo']): ?>
-                                <span class="badge <?= $eq['grupo'] === 'A' ? 'bg-primary' : 'bg-info text-dark' ?> fs-6">
+                                <span class="badge <?= $eq['grupo'] === 'A' ? 'bg-primary' : 'bg-info text-body' ?> fs-6">
                                     Grupo <?= $eq['grupo'] ?>
                                 </span>
                             <?php endif; ?>
-                            <div class="small text-muted mt-1">
+                            <div class="small text-body-secondary mt-1">
                                 <i class="bi bi-palette-fill me-1"></i><?= htmlspecialchars($eq['cor_uniforme'], ENT_QUOTES, 'UTF-8') ?>
                             </div>
                         </div>
                     </div>
 
                     <div class="card-body p-0">
-                        <div class="p-3 bg-light border-bottom d-flex justify-content-between align-items-center small">
-                            <span class="fw-semibold text-muted text-uppercase">Escalação de Atletas:</span>
+                        <div class="p-3 bg-body-secondary border-bottom d-flex justify-content-between align-items-center small">
+                            <span class="fw-semibold text-body-secondary text-uppercase">Escalação de Atletas:</span>
                             <span class="badge bg-secondary"><?= count($elenco) ?> atletas inscritos</span>
                         </div>
 
                         <?php if (empty($elenco)): ?>
-                            <p class="text-muted p-4 text-center mb-0 small">Nenhum atleta cadastrado nesta equipe.</p>
+                            <p class="text-body-secondary p-4 text-center mb-0 small">Nenhum atleta cadastrado nesta equipe.</p>
                         <?php else: ?>
                             <div class="list-group list-group-flush small" style="max-height: 280px; overflow-y: auto;">
                                 <?php foreach ($elenco as $atleta): ?>
@@ -137,8 +137,8 @@ if ($edicaoId > 0) {
                                     <div class="list-group-item d-flex justify-content-between align-items-center py-2 px-3">
                                         <div>
                                             <span class="badge bg-dark me-2">#<?= $atleta['numero_camisa'] ?></span>
-                                            <span class="fw-semibold text-dark"><?= htmlspecialchars($atleta['nome'], ENT_QUOTES, 'UTF-8') ?></span>
-                                            <span class="text-muted small ms-2">(RM: <?= htmlspecialchars($atleta['rm'], ENT_QUOTES, 'UTF-8') ?>)</span>
+                                            <span class="fw-semibold text-body"><?= htmlspecialchars($atleta['nome'], ENT_QUOTES, 'UTF-8') ?></span>
+                                            <span class="text-body-secondary small ms-2">(RM: <?= htmlspecialchars($atleta['rm'], ENT_QUOTES, 'UTF-8') ?>)</span>
                                         </div>
                                         <?php if ($gols > 0): ?>
                                             <span class="badge bg-success rounded-pill" title="Gols marcados na copa">

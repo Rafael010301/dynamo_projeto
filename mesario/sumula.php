@@ -51,10 +51,10 @@ if (!empty($eventos)) {
 ?>
 
 <!-- Banner do Confronto e Placar em Tempo Real -->
-<div class="card border-0 shadow-sm mb-4 bg-white">
+<div class="card border-0 shadow-sm mb-4 bg-body-tertiary">
     <div class="card-body p-4 text-center">
         <div class="d-flex justify-content-between align-items-center mb-3">
-            <span class="badge bg-light text-dark border">
+            <span class="badge bg-body-secondary text-body border">
                 <i class="bi bi-geo-alt-fill me-1 text-primary"></i>Quadra <?= $partida['quadra'] ?> &bull; <?= date('d/m/Y', strtotime($partida['data'])) ?> às <?= substr($partida['horario'], 0, 5) ?>
             </span>
             <div>
@@ -73,15 +73,15 @@ if (!empty($eventos)) {
             <!-- Mandante -->
             <div class="col-md-5">
                 <h3 class="fw-bold mb-1 text-primary"><?= htmlspecialchars($partida['equipe_casa_nome'], ENT_QUOTES, 'UTF-8') ?></h3>
-                <span class="badge bg-light text-muted border">Uniforme: <?= htmlspecialchars($partida['equipe_casa_cor'], ENT_QUOTES, 'UTF-8') ?></span>
-                <div class="small text-muted mt-1"><?= htmlspecialchars($partida['equipe_casa_turma'], ENT_QUOTES, 'UTF-8') ?></div>
+                <span class="badge bg-body-secondary text-body-secondary border">Uniforme: <?= htmlspecialchars($partida['equipe_casa_cor'], ENT_QUOTES, 'UTF-8') ?></span>
+                <div class="small text-body-secondary mt-1"><?= htmlspecialchars($partida['equipe_casa_turma'], ENT_QUOTES, 'UTF-8') ?></div>
             </div>
 
             <!-- Placar Central -->
             <div class="col-md-2 my-3 my-md-0">
-                <div class="display-3 fw-bold text-dark" id="placar-display">
+                <div class="display-3 fw-bold text-body" id="placar-display">
                     <span id="gols-casa"><?= $partida['gols_casa'] ?></span>
-                    <span class="text-muted mx-1">&times;</span>
+                    <span class="text-body-secondary mx-1">&times;</span>
                     <span id="gols-vis"><?= $partida['gols_visitante'] ?></span>
                 </div>
                 <?php if ($partida['placar_casa_7m'] !== null): ?>
@@ -92,15 +92,15 @@ if (!empty($eventos)) {
             <!-- Visitante -->
             <div class="col-md-5">
                 <h3 class="fw-bold mb-1 text-primary"><?= htmlspecialchars($partida['equipe_visitante_nome'], ENT_QUOTES, 'UTF-8') ?></h3>
-                <span class="badge bg-light text-muted border">Uniforme: <?= htmlspecialchars($partida['equipe_visitante_cor'], ENT_QUOTES, 'UTF-8') ?></span>
-                <div class="small text-muted mt-1"><?= htmlspecialchars($partida['equipe_visitante_turma'], ENT_QUOTES, 'UTF-8') ?></div>
+                <span class="badge bg-body-secondary text-body-secondary border">Uniforme: <?= htmlspecialchars($partida['equipe_visitante_cor'], ENT_QUOTES, 'UTF-8') ?></span>
+                <div class="small text-body-secondary mt-1"><?= htmlspecialchars($partida['equipe_visitante_turma'], ENT_QUOTES, 'UTF-8') ?></div>
             </div>
         </div>
 
         <!-- Barra de Controle do Cronômetro / Partida -->
         <div class="border-top pt-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
             <div>
-                <span class="text-muted small">Mesário: <strong><?= htmlspecialchars($partida['mesario_nome'] ?? 'Não designado', ENT_QUOTES, 'UTF-8') ?></strong></span>
+                <span class="text-body-secondary small">Mesário: <strong><?= htmlspecialchars($partida['mesario_nome'] ?? 'Não designado', ENT_QUOTES, 'UTF-8') ?></strong></span>
             </div>
 
             <?php if ($isAgendada): ?>
@@ -112,8 +112,8 @@ if (!empty($eventos)) {
                 </form>
             <?php elseif ($isAndamento): ?>
                 <div class="d-flex align-items-center gap-3">
-                    <div class="d-flex align-items-center gap-2 bg-light p-2 rounded border">
-                        <label class="form-label mb-0 fw-bold small text-dark"><i class="bi bi-stopwatch text-danger me-1"></i>Minuto Atual:</label>
+                    <div class="d-flex align-items-center gap-2 bg-body-secondary p-2 rounded border">
+                        <label class="form-label mb-0 fw-bold small text-body"><i class="bi bi-stopwatch text-danger me-1"></i>Minuto Atual:</label>
                         <input type="number" id="minuto_global" class="form-control form-control-sm text-center fw-bold" style="width: 75px;" min="1" max="40" value="<?= $minutoSugerido ?>">
                         <button type="button" class="btn btn-sm btn-outline-secondary" onclick="incrementarMinuto()">+1'</button>
                     </div>
@@ -145,11 +145,11 @@ if (!empty($eventos)) {
                 <h5 class="fw-bold mb-0">
                     <i class="bi bi-shield-fill me-2"></i><?= htmlspecialchars($partida['equipe_casa_nome'], ENT_QUOTES, 'UTF-8') ?>
                 </h5>
-                <span class="badge bg-white text-primary fw-bold"><?= count($jogadoresCasa) ?> atletas</span>
+                <span class="badge bg-body-tertiary text-primary fw-bold"><?= count($jogadoresCasa) ?> atletas</span>
             </div>
             <div class="card-body p-0">
                 <?php if (empty($jogadoresCasa)): ?>
-                    <p class="text-muted p-4 text-center mb-0">Nenhum atleta ativo cadastrado nesta equipe.</p>
+                    <p class="text-body-secondary p-4 text-center mb-0">Nenhum atleta ativo cadastrado nesta equipe.</p>
                 <?php else: ?>
                     <div class="list-group list-group-flush">
                         <?php foreach ($jogadoresCasa as $jog): ?>
@@ -161,7 +161,7 @@ if (!empty($eventos)) {
                             <div class="list-group-item d-flex justify-content-between align-items-center p-3 <?= $isDesqualificado ? 'bg-danger bg-opacity-10' : '' ?>" id="jogador-card-<?= $jog['id'] ?>">
                                 <div>
                                     <span class="badge bg-dark fs-6 me-2">#<?= $jog['numero_camisa'] ?></span>
-                                    <span class="fw-bold text-dark <?= $isDesqualificado ? 'text-decoration-line-through text-danger' : '' ?>">
+                                    <span class="fw-bold text-body <?= $isDesqualificado ? 'text-decoration-line-through text-danger' : '' ?>">
                                         <?= htmlspecialchars($jog['nome'], ENT_QUOTES, 'UTF-8') ?>
                                     </span>
                                     <div class="small mt-1">
@@ -183,7 +183,7 @@ if (!empty($eventos)) {
                                         <button type="button" class="btn btn-success" title="Registrar Gol" onclick="registrarLance(<?= $partidaId ?>, <?= $jog['id'] ?>, 'gol', '<?= htmlspecialchars($jog['nome'], ENT_QUOTES, 'UTF-8') ?>')">
                                             ⚽ Gol
                                         </button>
-                                        <button type="button" class="btn btn-warning text-dark" title="Cartão Amarelo" onclick="registrarLance(<?= $partidaId ?>, <?= $jog['id'] ?>, 'cartao_amarelo', '<?= htmlspecialchars($jog['nome'], ENT_QUOTES, 'UTF-8') ?>')">
+                                        <button type="button" class="btn btn-warning text-body" title="Cartão Amarelo" onclick="registrarLance(<?= $partidaId ?>, <?= $jog['id'] ?>, 'cartao_amarelo', '<?= htmlspecialchars($jog['nome'], ENT_QUOTES, 'UTF-8') ?>')">
                                             🟨
                                         </button>
                                         <button type="button" class="btn btn-outline-secondary" title="Exclusão 2 Minutos (3ª gera vermelho)" onclick="registrarLance(<?= $partidaId ?>, <?= $jog['id'] ?>, 'exclusao_2min', '<?= htmlspecialchars($jog['nome'], ENT_QUOTES, 'UTF-8') ?>')">
@@ -209,11 +209,11 @@ if (!empty($eventos)) {
                 <h5 class="fw-bold mb-0">
                     <i class="bi bi-shield-fill me-2"></i><?= htmlspecialchars($partida['equipe_visitante_nome'], ENT_QUOTES, 'UTF-8') ?>
                 </h5>
-                <span class="badge bg-white text-primary fw-bold"><?= count($jogadoresVis) ?> atletas</span>
+                <span class="badge bg-body-tertiary text-primary fw-bold"><?= count($jogadoresVis) ?> atletas</span>
             </div>
             <div class="card-body p-0">
                 <?php if (empty($jogadoresVis)): ?>
-                    <p class="text-muted p-4 text-center mb-0">Nenhum atleta ativo cadastrado nesta equipe.</p>
+                    <p class="text-body-secondary p-4 text-center mb-0">Nenhum atleta ativo cadastrado nesta equipe.</p>
                 <?php else: ?>
                     <div class="list-group list-group-flush">
                         <?php foreach ($jogadoresVis as $jog): ?>
@@ -225,7 +225,7 @@ if (!empty($eventos)) {
                             <div class="list-group-item d-flex justify-content-between align-items-center p-3 <?= $isDesqualificado ? 'bg-danger bg-opacity-10' : '' ?>" id="jogador-card-<?= $jog['id'] ?>">
                                 <div>
                                     <span class="badge bg-dark fs-6 me-2">#<?= $jog['numero_camisa'] ?></span>
-                                    <span class="fw-bold text-dark <?= $isDesqualificado ? 'text-decoration-line-through text-danger' : '' ?>">
+                                    <span class="fw-bold text-body <?= $isDesqualificado ? 'text-decoration-line-through text-danger' : '' ?>">
                                         <?= htmlspecialchars($jog['nome'], ENT_QUOTES, 'UTF-8') ?>
                                     </span>
                                     <div class="small mt-1">
@@ -247,7 +247,7 @@ if (!empty($eventos)) {
                                         <button type="button" class="btn btn-success" title="Registrar Gol" onclick="registrarLance(<?= $partidaId ?>, <?= $jog['id'] ?>, 'gol', '<?= htmlspecialchars($jog['nome'], ENT_QUOTES, 'UTF-8') ?>')">
                                             ⚽ Gol
                                         </button>
-                                        <button type="button" class="btn btn-warning text-dark" title="Cartão Amarelo" onclick="registrarLance(<?= $partidaId ?>, <?= $jog['id'] ?>, 'cartao_amarelo', '<?= htmlspecialchars($jog['nome'], ENT_QUOTES, 'UTF-8') ?>')">
+                                        <button type="button" class="btn btn-warning text-body" title="Cartão Amarelo" onclick="registrarLance(<?= $partidaId ?>, <?= $jog['id'] ?>, 'cartao_amarelo', '<?= htmlspecialchars($jog['nome'], ENT_QUOTES, 'UTF-8') ?>')">
                                             🟨
                                         </button>
                                         <button type="button" class="btn btn-outline-secondary" title="Exclusão 2 Minutos (3ª gera vermelho)" onclick="registrarLance(<?= $partidaId ?>, <?= $jog['id'] ?>, 'exclusao_2min', '<?= htmlspecialchars($jog['nome'], ENT_QUOTES, 'UTF-8') ?>')">
@@ -269,11 +269,11 @@ if (!empty($eventos)) {
 
 <!-- Feed Cronológico de Eventos da Súmula -->
 <div class="card border-0 shadow-sm">
-    <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
-        <h5 class="fw-bold mb-0 text-dark">
+    <div class="card-header bg-body-tertiary py-3 d-flex justify-content-between align-items-center">
+        <h5 class="fw-bold mb-0 text-body">
             <i class="bi bi-clock-history me-2 text-primary"></i>Linha do Tempo dos Lances da Partida
         </h5>
-        <span class="badge bg-light text-dark border" id="total-eventos-badge"><?= count($eventos) ?> lance(s) gravado(s)</span>
+        <span class="badge bg-body-secondary text-body border" id="total-eventos-badge"><?= count($eventos) ?> lance(s) gravado(s)</span>
     </div>
     <div class="card-body p-0">
         <div class="table-responsive">
@@ -292,14 +292,14 @@ if (!empty($eventos)) {
                 <tbody id="feed-eventos-body">
                     <?php if (empty($eventos)): ?>
                         <tr id="linha-sem-eventos">
-                            <td colspan="<?= $isAndamento ? 5 : 4 ?>" class="p-4 text-muted">
+                            <td colspan="<?= $isAndamento ? 5 : 4 ?>" class="p-4 text-body-secondary">
                                 Nenhum lance registrado na súmula ainda.
                             </td>
                         </tr>
                     <?php else: ?>
                         <?php foreach (array_reverse($eventos) as $ev): ?>
                             <tr>
-                                <td class="fw-bold fs-6"><span class="badge bg-light text-dark border"><?= $ev['minuto'] ?>'</span></td>
+                                <td class="fw-bold fs-6"><span class="badge bg-body-secondary text-body border"><?= $ev['minuto'] ?>'</span></td>
                                 <td class="text-start fw-semibold text-primary"><?= htmlspecialchars($ev['equipe_nome'], ENT_QUOTES, 'UTF-8') ?></td>
                                 <td class="text-start">
                                     <span class="badge bg-dark me-1">#<?= $ev['jogador_numero'] ?></span>
@@ -347,7 +347,7 @@ if (!empty($eventos)) {
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
                 </div>
                 <div class="modal-body">
-                    <p class="text-dark">Tem certeza que deseja consolidar e encerrar a súmula desta partida?</p>
+                    <p class="text-body">Tem certeza que deseja consolidar e encerrar a súmula desta partida?</p>
 
                     <?php if ($partida['fase'] !== PartidaModel::FASE_GRUPOS): ?>
                         <div class="alert alert-warning small">
@@ -366,7 +366,7 @@ if (!empty($eventos)) {
                         </div>
                     <?php endif; ?>
                 </div>
-                <div class="modal-footer bg-light">
+                <div class="modal-footer bg-body-secondary">
                     <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Continuar Jogo</button>
                     <button type="submit" class="btn btn-danger btn-sm"><i class="bi bi-check2-all me-1"></i>Confirmar Encerramento</button>
                 </div>

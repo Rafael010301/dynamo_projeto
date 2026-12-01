@@ -93,6 +93,12 @@ class PartidaController
                 exit;
             }
 
+            if (($equipeCasa['edicao_status'] ?? '') === 'encerrada') {
+                AuthMiddleware::setFlash('erro', 'Edição encerrada: não é permitido agendar novas partidas.');
+                header("Location: {$redirectUrl}");
+                exit;
+            }
+
             // Validação de fase de grupos
             if ($fase === PartidaModel::FASE_GRUPOS) {
                 if (empty($grupo)) {
@@ -164,6 +170,12 @@ class PartidaController
             if (!$partida) {
                 AuthMiddleware::setFlash('erro', 'Partida não encontrada.');
                 header("Location: {$baseUrl}/mesario/index.php");
+                exit;
+            }
+
+            if (($partida['edicao_status'] ?? '') === 'encerrada') {
+                AuthMiddleware::setFlash('erro', 'Edição encerrada: não é permitido iniciar ou alterar súmulas.');
+                header("Location: {$baseUrl}/mesario/sumula.php?id={$partidaId}");
                 exit;
             }
 

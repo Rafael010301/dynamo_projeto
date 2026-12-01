@@ -55,17 +55,17 @@ if ($edicaoId > 0) {
 
 <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
     <div>
-        <h2 class="h3 fw-bold text-dark mb-1">
+        <h2 class="h3 fw-bold text-body mb-1">
             <i class="bi bi-bar-chart-line-fill text-primary me-2"></i>Tabela de Classificação
         </h2>
-        <p class="text-muted mb-0">Pontuação oficial da Fase de Grupos com critérios de desempate automáticos.</p>
+        <p class="text-body-secondary mb-0">Pontuação oficial da Fase de Grupos com critérios de desempate automáticos.</p>
     </div>
 
     <!-- Seletor de Edição -->
     <?php if (count($edicoes) > 1): ?>
         <div>
             <form method="GET" action="<?= $baseUrl ?>/classificacao.php" class="d-flex align-items-center gap-2">
-                <label class="form-label mb-0 small fw-semibold text-muted">Edição:</label>
+                <label class="form-label mb-0 small fw-semibold text-body-secondary">Edição:</label>
                 <select name="edicao_id" class="form-select form-select-sm" onchange="this.form.submit()">
                     <?php foreach ($edicoes as $ed): ?>
                         <option value="<?= $ed['id'] ?>" <?= $ed['id'] == $edicaoId ? 'selected' : '' ?>>
@@ -84,11 +84,11 @@ if ($edicaoId > 0) {
         <div class="card border-0 shadow-sm h-100">
             <div class="card-header bg-primary text-white py-3 d-flex justify-content-between align-items-center">
                 <h5 class="fw-bold mb-0"><i class="bi bi-shield-fill text-warning me-2"></i>Grupo A</h5>
-                <span class="badge bg-white text-primary fw-bold"><?= count($classificacaoGrupoA) ?> equipes</span>
+                <span class="badge bg-body-tertiary text-primary fw-bold"><?= count($classificacaoGrupoA) ?> equipes</span>
             </div>
             <div class="card-body p-0">
                 <?php if (empty($classificacaoGrupoA)): ?>
-                    <p class="text-muted p-4 text-center mb-0">Nenhuma equipe pontuou ainda no Grupo A.</p>
+                    <p class="text-body-secondary p-4 text-center mb-0">Nenhuma equipe pontuou ainda no Grupo A.</p>
                 <?php else: ?>
                     <div class="table-responsive">
                         <table class="table table-hover align-middle mb-0 text-center">
@@ -121,7 +121,7 @@ if ($edicaoId > 0) {
                                         <td><?= $row['D'] ?></td>
                                         <td><?= $row['GP'] ?></td>
                                         <td><?= $row['GC'] ?></td>
-                                        <td class="fw-semibold <?= $row['SG'] > 0 ? 'text-success' : ($row['SG'] < 0 ? 'text-danger' : 'text-muted') ?>">
+                                        <td class="fw-semibold <?= $row['SG'] > 0 ? 'text-success' : ($row['SG'] < 0 ? 'text-danger' : 'text-body-secondary') ?>">
                                             <?= $row['SG'] > 0 ? "+{$row['SG']}" : $row['SG'] ?>
                                         </td>
                                         <td class="bg-primary bg-opacity-10 fw-bold fs-6 text-primary">
@@ -134,7 +134,7 @@ if ($edicaoId > 0) {
                     </div>
                 <?php endif; ?>
             </div>
-            <div class="card-footer bg-light p-2 small text-muted ps-3">
+            <div class="card-footer bg-body-secondary p-2 small text-body-secondary ps-3">
                 <span class="badge bg-success me-1">&bull;</span> Verde: Classificação para a Fase Semifinal (Top 2)
             </div>
         </div>
@@ -145,11 +145,11 @@ if ($edicaoId > 0) {
         <div class="card border-0 shadow-sm h-100">
             <div class="card-header bg-primary text-white py-3 d-flex justify-content-between align-items-center">
                 <h5 class="fw-bold mb-0"><i class="bi bi-shield-fill text-info me-2"></i>Grupo B</h5>
-                <span class="badge bg-white text-primary fw-bold"><?= count($classificacaoGrupoB) ?> equipes</span>
+                <span class="badge bg-body-tertiary text-primary fw-bold"><?= count($classificacaoGrupoB) ?> equipes</span>
             </div>
             <div class="card-body p-0">
                 <?php if (empty($classificacaoGrupoB)): ?>
-                    <p class="text-muted p-4 text-center mb-0">Nenhuma equipe pontuou ainda no Grupo B.</p>
+                    <p class="text-body-secondary p-4 text-center mb-0">Nenhuma equipe pontuou ainda no Grupo B.</p>
                 <?php else: ?>
                     <div class="table-responsive">
                         <table class="table table-hover align-middle mb-0 text-center">
@@ -182,7 +182,7 @@ if ($edicaoId > 0) {
                                         <td><?= $row['D'] ?></td>
                                         <td><?= $row['GP'] ?></td>
                                         <td><?= $row['GC'] ?></td>
-                                        <td class="fw-semibold <?= $row['SG'] > 0 ? 'text-success' : ($row['SG'] < 0 ? 'text-danger' : 'text-muted') ?>">
+                                        <td class="fw-semibold <?= $row['SG'] > 0 ? 'text-success' : ($row['SG'] < 0 ? 'text-danger' : 'text-body-secondary') ?>">
                                             <?= $row['SG'] > 0 ? "+{$row['SG']}" : $row['SG'] ?>
                                         </td>
                                         <td class="bg-primary bg-opacity-10 fw-bold fs-6 text-primary">
@@ -195,7 +195,7 @@ if ($edicaoId > 0) {
                     </div>
                 <?php endif; ?>
             </div>
-            <div class="card-footer bg-light p-2 small text-muted ps-3">
+            <div class="card-footer bg-body-secondary p-2 small text-body-secondary ps-3">
                 <span class="badge bg-success me-1">&bull;</span> Verde: Classificação para a Fase Semifinal (Top 2)
             </div>
         </div>
@@ -203,10 +203,10 @@ if ($edicaoId > 0) {
 </div>
 
 <!-- Card de Regulamento e Critérios de Desempate -->
-<div class="card border-0 shadow-sm bg-white">
+<div class="card border-0 shadow-sm bg-body-tertiary">
     <div class="card-body p-4">
-        <h6 class="fw-bold text-dark mb-3"><i class="bi bi-journal-text text-primary me-2"></i>Regras de Pontuação e Critérios de Desempate (RN01 a RN04)</h6>
-        <div class="row g-3 small text-muted">
+        <h6 class="fw-bold text-body mb-3"><i class="bi bi-journal-text text-primary me-2"></i>Regras de Pontuação e Critérios de Desempate (RN01 a RN04)</h6>
+        <div class="row g-3 small text-body-secondary">
             <div class="col-md-4">
                 <strong><i class="bi bi-check2 text-success me-1"></i>Pontuação por Partida:</strong>
                 <ul class="mb-0 mt-1">

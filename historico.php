@@ -74,17 +74,17 @@ if ($edicaoAtual) {
 
 <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
     <div>
-        <h2 class="h3 fw-bold text-dark mb-1">
+        <h2 class="h3 fw-bold text-body mb-1">
             <i class="bi bi-clock-history text-primary me-2"></i>Histórico de Campeonatos
         </h2>
-        <p class="text-muted mb-0">Consulte o arquivo oficial de edições passadas, campeões e estatísticas consolidadas (RE01-RE07).</p>
+        <p class="text-body-secondary mb-0">Consulte o arquivo oficial de edições passadas, campeões e estatísticas consolidadas (RE01-RE07).</p>
     </div>
 
     <!-- Seletor de Edição -->
     <?php if (!empty($edicoes)): ?>
         <div>
             <form method="GET" action="<?= $baseUrl ?>/historico.php" class="d-flex align-items-center gap-2">
-                <label class="form-label mb-0 small fw-semibold text-muted">Selecionar Ano:</label>
+                <label class="form-label mb-0 small fw-semibold text-body-secondary">Selecionar Ano:</label>
                 <select name="edicao_id" class="form-select form-select-sm" onchange="this.form.submit()">
                     <?php foreach ($edicoes as $ed): ?>
                         <option value="<?= $ed['id'] ?>" <?= $ed['id'] == $edicaoSelecionadaId ? 'selected' : '' ?>>
@@ -99,21 +99,21 @@ if ($edicaoAtual) {
 
 <?php if (!$edicaoAtual): ?>
     <div class="card border-0 shadow-sm">
-        <div class="card-body p-5 text-center text-muted">
+        <div class="card-body p-5 text-center text-body-secondary">
             <i class="bi bi-journal-x fs-1 d-block mb-2 text-secondary"></i>
             Nenhuma edição histórica encontrada.
         </div>
     </div>
 <?php else: ?>
     <!-- Banner da Edição Selecionada -->
-    <div class="card border-0 shadow-sm mb-4 bg-white">
+    <div class="card border-0 shadow-sm mb-4 bg-body-tertiary">
         <div class="card-body p-4">
             <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
                 <div>
-                    <h3 class="fw-bold text-dark mb-0">
+                    <h3 class="fw-bold text-body mb-0">
                         <?= htmlspecialchars($edicaoAtual['nome'], ENT_QUOTES, 'UTF-8') ?>
                     </h3>
-                    <span class="text-muted small">Ano de Realização: <strong><?= $edicaoAtual['ano'] ?></strong> &bull; Formato: <strong>Grupos + Mata-mata</strong></span>
+                    <span class="text-body-secondary small">Ano de Realização: <strong><?= $edicaoAtual['ano'] ?></strong> &bull; Formato: <strong>Grupos + Mata-mata</strong></span>
                 </div>
                 <div>
                     <?php if ($edicaoAtual['status'] === 'encerrada'): ?>
@@ -130,12 +130,12 @@ if ($edicaoAtual) {
                     <div class="p-3 rounded bg-warning bg-opacity-10 border border-warning d-flex align-items-center">
                         <div class="display-5 text-warning me-3">🏆</div>
                         <div>
-                            <span class="text-uppercase small fw-bold text-dark">Campeão da Edição</span>
-                            <h5 class="fw-bold text-dark mb-0">
+                            <span class="text-uppercase small fw-bold text-body">Campeão da Edição</span>
+                            <h5 class="fw-bold text-body mb-0">
                                 <?= $edicaoAtual['campeao_nome'] ? htmlspecialchars($edicaoAtual['campeao_nome'], ENT_QUOTES, 'UTF-8') : "A definir" ?>
                             </h5>
                             <?php if ($edicaoAtual['campeao_turma']): ?>
-                                <small class="text-muted"><?= htmlspecialchars($edicaoAtual['campeao_turma'], ENT_QUOTES, 'UTF-8') ?></small>
+                                <small class="text-body-secondary"><?= htmlspecialchars($edicaoAtual['campeao_turma'], ENT_QUOTES, 'UTF-8') ?></small>
                             <?php endif; ?>
                         </div>
                     </div>
@@ -145,12 +145,12 @@ if ($edicaoAtual) {
                     <div class="p-3 rounded bg-secondary bg-opacity-10 border border-secondary d-flex align-items-center">
                         <div class="display-5 text-secondary me-3">🥈</div>
                         <div>
-                            <span class="text-uppercase small fw-bold text-dark">Vice-Campeão</span>
-                            <h5 class="fw-bold text-dark mb-0">
+                            <span class="text-uppercase small fw-bold text-body">Vice-Campeão</span>
+                            <h5 class="fw-bold text-body mb-0">
                                 <?= $edicaoAtual['vice_nome'] ? htmlspecialchars($edicaoAtual['vice_nome'], ENT_QUOTES, 'UTF-8') : "A definir" ?>
                             </h5>
                             <?php if ($edicaoAtual['vice_turma']): ?>
-                                <small class="text-muted"><?= htmlspecialchars($edicaoAtual['vice_turma'], ENT_QUOTES, 'UTF-8') ?></small>
+                                <small class="text-body-secondary"><?= htmlspecialchars($edicaoAtual['vice_turma'], ENT_QUOTES, 'UTF-8') ?></small>
                             <?php endif; ?>
                         </div>
                     </div>
@@ -158,17 +158,17 @@ if ($edicaoAtual) {
             </div>
 
             <!-- Métricas Rápidas -->
-            <div class="row g-3 mt-2 text-center text-muted small">
+            <div class="row g-3 mt-2 text-center text-body-secondary small">
                 <div class="col-sm-4 border-end">
-                    <span class="d-block fw-bold fs-5 text-dark"><?= $totalEquipes ?></span>
+                    <span class="d-block fw-bold fs-5 text-body"><?= $totalEquipes ?></span>
                     Equipes Participantes
                 </div>
                 <div class="col-sm-4 border-end">
-                    <span class="d-block fw-bold fs-5 text-dark"><?= count($partidasHistorico) ?></span>
+                    <span class="d-block fw-bold fs-5 text-body"><?= count($partidasHistorico) ?></span>
                     Partidas Realizadas
                 </div>
                 <div class="col-sm-4">
-                    <span class="d-block fw-bold fs-5 text-dark"><?= $totalGols ?></span>
+                    <span class="d-block fw-bold fs-5 text-body"><?= $totalGols ?></span>
                     Gols Anotados
                 </div>
             </div>
@@ -180,28 +180,28 @@ if ($edicaoAtual) {
         <!-- Partidas da Edição -->
         <div class="col-lg-7">
             <div class="card border-0 shadow-sm h-100">
-                <div class="card-header bg-white py-3">
-                    <h5 class="fw-bold mb-0 text-dark">
+                <div class="card-header bg-body-tertiary py-3">
+                    <h5 class="fw-bold mb-0 text-body">
                         <i class="bi bi-calendar3 me-2 text-primary"></i>Resultados das Partidas
                     </h5>
                 </div>
                 <div class="card-body p-0">
                     <?php if (empty($partidasHistorico)): ?>
-                        <p class="text-muted p-4 text-center mb-0">Nenhuma partida registrada nesta edição.</p>
+                        <p class="text-body-secondary p-4 text-center mb-0">Nenhuma partida registrada nesta edição.</p>
                     <?php else: ?>
                         <div class="list-group list-group-flush">
                             <?php foreach ($partidasHistorico as $p): ?>
                                 <div class="list-group-item d-flex justify-content-between align-items-center p-3">
                                     <div>
-                                        <span class="small text-muted me-2"><?= date('d/m/Y', strtotime($p['data'])) ?></span>
-                                        <span class="fw-semibold text-dark"><?= htmlspecialchars($p['equipe_casa_nome'], ENT_QUOTES, 'UTF-8') ?></span>
+                                        <span class="small text-body-secondary me-2"><?= date('d/m/Y', strtotime($p['data'])) ?></span>
+                                        <span class="fw-semibold text-body"><?= htmlspecialchars($p['equipe_casa_nome'], ENT_QUOTES, 'UTF-8') ?></span>
                                         <span class="badge bg-dark mx-2">
                                             <?= $p['gols_casa'] ?> - <?= $p['gols_visitante'] ?>
                                             <?php if ($p['placar_casa_7m'] !== null): ?>
                                                 <small class="text-danger">(7m: <?= $p['placar_casa_7m'] ?>-<?= $p['placar_visitante_7m'] ?>)</small>
                                             <?php endif; ?>
                                         </span>
-                                        <span class="fw-semibold text-dark"><?= htmlspecialchars($p['equipe_visitante_nome'], ENT_QUOTES, 'UTF-8') ?></span>
+                                        <span class="fw-semibold text-body"><?= htmlspecialchars($p['equipe_visitante_nome'], ENT_QUOTES, 'UTF-8') ?></span>
                                     </div>
                                     <span class="badge bg-primary text-uppercase"><?= ucfirst($p['fase']) ?></span>
                                 </div>
@@ -215,14 +215,14 @@ if ($edicaoAtual) {
         <!-- Classificação Final dos Grupos -->
         <div class="col-lg-5">
             <div class="card border-0 shadow-sm h-100">
-                <div class="card-header bg-white py-3">
-                    <h5 class="fw-bold mb-0 text-dark">
+                <div class="card-header bg-body-tertiary py-3">
+                    <h5 class="fw-bold mb-0 text-body">
                         <i class="bi bi-bar-chart-fill me-2 text-primary"></i>Classificação dos Grupos
                     </h5>
                 </div>
                 <div class="card-body p-0">
                     <?php if (empty($classificacaoHistorico)): ?>
-                        <p class="text-muted p-4 text-center mb-0">Sem registros de classificação.</p>
+                        <p class="text-body-secondary p-4 text-center mb-0">Sem registros de classificação.</p>
                     <?php else: ?>
                         <div class="table-responsive">
                             <table class="table table-sm table-hover align-middle mb-0 text-center small">
@@ -239,7 +239,7 @@ if ($edicaoAtual) {
                                     <?php foreach ($classificacaoHistorico as $cl): ?>
                                         <tr>
                                             <td class="text-start ps-3 fw-semibold">
-                                                <span class="badge bg-light text-dark border me-1"><?= $cl['grupo'] ?></span>
+                                                <span class="badge bg-body-secondary text-body border me-1"><?= $cl['grupo'] ?></span>
                                                 <?= htmlspecialchars($cl['equipe'], ENT_QUOTES, 'UTF-8') ?>
                                             </td>
                                             <td><?= $cl['J'] ?></td>

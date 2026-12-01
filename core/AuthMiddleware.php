@@ -35,7 +35,9 @@ class AuthMiddleware
                 ]);
             }
 
-            @session_start();
+            if (!headers_sent()) {
+                session_start();
+            }
         }
 
         // Validação de expiração de sessão por inatividade
@@ -137,7 +139,7 @@ class AuthMiddleware
 
         // Regenera ID da sessão para prevenir Session Fixation
         if (!headers_sent() && session_status() === PHP_SESSION_ACTIVE) {
-            @session_regenerate_id(true);
+            session_regenerate_id(true);
         }
 
         $_SESSION['usuario_id']     = (int)($usuario['id'] ?? 0);

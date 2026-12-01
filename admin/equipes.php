@@ -42,10 +42,10 @@ $equipes = $edicaoSelecionadaId > 0 ? $equipeModel->listarPorEdicao($edicaoSelec
 
 <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
     <div>
-        <h2 class="h3 fw-bold text-dark mb-1">
+        <h2 class="h3 fw-bold text-body mb-1">
             <i class="bi bi-people-fill text-primary me-2"></i>Gerenciamento de Equipes
         </h2>
-        <p class="text-muted mb-0">Controle de inscrições, grupos, uniformes e conformidade do elenco (RN05 e RN12).</p>
+        <p class="text-body-secondary mb-0">Controle de inscrições, grupos, uniformes e conformidade do elenco (RN05 e RN12).</p>
     </div>
     <div class="d-flex gap-2">
         <button type="button" class="btn btn-primary btn-sm shadow-sm" data-bs-toggle="modal" data-bs-target="#modalNovaEquipe">
@@ -59,7 +59,7 @@ $equipes = $edicaoSelecionadaId > 0 ? $equipeModel->listarPorEdicao($edicaoSelec
     <div class="card-body p-3">
         <form method="GET" action="<?= $baseUrl ?>/admin/equipes.php" class="row g-2 align-items-center">
             <div class="col-md-5">
-                <label class="form-label small fw-semibold text-muted mb-1">Selecione a Edição:</label>
+                <label class="form-label small fw-semibold text-body-secondary mb-1">Selecione a Edição:</label>
                 <select name="edicao_id" class="form-select form-select-sm" onchange="this.form.submit()">
                     <?php if (empty($edicoes)): ?>
                         <option value="0">Nenhuma edição cadastrada</option>
@@ -73,7 +73,7 @@ $equipes = $edicaoSelecionadaId > 0 ? $equipeModel->listarPorEdicao($edicaoSelec
                 </select>
             </div>
             <div class="col-md-4">
-                <label class="form-label small fw-semibold text-muted mb-1">Filtrar por Grupo:</label>
+                <label class="form-label small fw-semibold text-body-secondary mb-1">Filtrar por Grupo:</label>
                 <select name="grupo" class="form-select form-select-sm" onchange="this.form.submit()">
                     <option value="">Todos os Grupos (A e B)</option>
                     <option value="A" <?= $filtroGrupo === 'A' ? 'selected' : '' ?>>Grupo A</option>
@@ -81,7 +81,7 @@ $equipes = $edicaoSelecionadaId > 0 ? $equipeModel->listarPorEdicao($edicaoSelec
                 </select>
             </div>
             <div class="col-md-3 text-md-end mt-md-4">
-                <span class="badge bg-light text-dark border p-2">
+                <span class="badge bg-body-secondary text-body border p-2">
                     <i class="bi bi-list-check me-1"></i>Total: <strong><?= count($equipes) ?></strong> equipes
                 </span>
             </div>
@@ -93,7 +93,7 @@ $equipes = $edicaoSelecionadaId > 0 ? $equipeModel->listarPorEdicao($edicaoSelec
 <div class="card border-0 shadow-sm">
     <div class="card-body p-0">
         <?php if (empty($equipes)): ?>
-            <div class="p-5 text-center text-muted">
+            <div class="p-5 text-center text-body-secondary">
                 <i class="bi bi-shield-slash fs-1 d-block mb-2 text-secondary"></i>
                 Nenhuma equipe cadastrada para a edição selecionada.
                 <div class="mt-3">
@@ -123,14 +123,14 @@ $equipes = $edicaoSelecionadaId > 0 ? $equipeModel->listarPorEdicao($edicaoSelec
                                 $isAtiva = $eq['situacao'] === 'ativo';
                             ?>
                             <tr class="<?= !$isAtiva ? 'table-light opacity-75' : '' ?>">
-                                <td class="ps-3 fw-bold text-muted">#<?= $eq['id'] ?></td>
+                                <td class="ps-3 fw-bold text-body-secondary">#<?= $eq['id'] ?></td>
                                 <td>
-                                    <span class="fw-bold text-dark d-block"><?= htmlspecialchars($eq['nome'], ENT_QUOTES, 'UTF-8') ?></span>
-                                    <small class="text-muted"><i class="bi bi-mortarboard me-1"></i><?= htmlspecialchars($eq['turma'], ENT_QUOTES, 'UTF-8') ?></small>
+                                    <span class="fw-bold text-body d-block"><?= htmlspecialchars($eq['nome'], ENT_QUOTES, 'UTF-8') ?></span>
+                                    <small class="text-body-secondary"><i class="bi bi-mortarboard me-1"></i><?= htmlspecialchars($eq['turma'], ENT_QUOTES, 'UTF-8') ?></small>
                                 </td>
                                 <td class="text-center">
                                     <?php if ($eq['grupo']): ?>
-                                        <span class="badge <?= $eq['grupo'] === 'A' ? 'bg-primary' : 'bg-info text-dark' ?> fs-6">
+                                        <span class="badge <?= $eq['grupo'] === 'A' ? 'bg-primary' : 'bg-info text-body' ?> fs-6">
                                             Gr. <?= $eq['grupo'] ?>
                                         </span>
                                     <?php else: ?>
@@ -254,7 +254,7 @@ $equipes = $edicaoSelecionadaId > 0 ? $equipeModel->listarPorEdicao($edicaoSelec
                         <i class="bi bi-info-circle me-1"></i>Regra RN05: Cada equipe cadastrada deverá inscrever entre 7 e 14 atletas aptos para disputar as partidas.
                     </div>
                 </div>
-                <div class="modal-footer bg-light">
+                <div class="modal-footer bg-body-secondary">
                     <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancelar</button>
                     <button type="submit" class="btn btn-primary btn-sm"><i class="bi bi-check2 me-1"></i>Salvar Equipe</button>
                 </div>
@@ -304,7 +304,7 @@ $equipes = $edicaoSelecionadaId > 0 ? $equipeModel->listarPorEdicao($edicaoSelec
                         </select>
                     </div>
                 </div>
-                <div class="modal-footer bg-light">
+                <div class="modal-footer bg-body-secondary">
                     <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancelar</button>
                     <button type="submit" class="btn btn-dark btn-sm"><i class="bi bi-save me-1"></i>Salvar Alterações</button>
                 </div>

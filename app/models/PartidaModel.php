@@ -77,21 +77,28 @@ class PartidaModel
                     :equipe_casa_id, :equipe_visitante_id, :mesario_id, :status
                 )";
 
-        $stmt = $this->db->prepare($sql);
-        $stmt->bindValue(':edicao_id', $edicaoId, PDO::PARAM_INT);
-        $stmt->bindValue(':fase', $fase, PDO::PARAM_STR);
-        $stmt->bindValue(':grupo', $grupo, $grupo !== null ? PDO::PARAM_STR : PDO::PARAM_NULL);
-        $stmt->bindValue(':data', $data, PDO::PARAM_STR);
-        $stmt->bindValue(':horario', $horario, PDO::PARAM_STR);
-        $stmt->bindValue(':quadra', $quadra, PDO::PARAM_INT);
-        $stmt->bindValue(':equipe_casa_id', $equipeCasaId, PDO::PARAM_INT);
-        $stmt->bindValue(':equipe_visitante_id', $equipeVisitanteId, PDO::PARAM_INT);
-        $stmt->bindValue(':mesario_id', $mesarioId, $mesarioId !== null ? PDO::PARAM_INT : PDO::PARAM_NULL);
-        $stmt->bindValue(':status', self::STATUS_AGENDADA, PDO::PARAM_STR);
+        try {
+            $stmt = $this->db->prepare($sql);
+            $stmt->bindValue(':edicao_id', $edicaoId, PDO::PARAM_INT);
+            $stmt->bindValue(':fase', $fase, PDO::PARAM_STR);
+            $stmt->bindValue(':grupo', $grupo, $grupo !== null ? PDO::PARAM_STR : PDO::PARAM_NULL);
+            $stmt->bindValue(':data', $data, PDO::PARAM_STR);
+            $stmt->bindValue(':horario', $horario, PDO::PARAM_STR);
+            $stmt->bindValue(':quadra', $quadra, PDO::PARAM_INT);
+            $stmt->bindValue(':equipe_casa_id', $equipeCasaId, PDO::PARAM_INT);
+            $stmt->bindValue(':equipe_visitante_id', $equipeVisitanteId, PDO::PARAM_INT);
+            $stmt->bindValue(':mesario_id', $mesarioId, $mesarioId !== null ? PDO::PARAM_INT : PDO::PARAM_NULL);
+            $stmt->bindValue(':status', self::STATUS_AGENDADA, PDO::PARAM_STR);
 
-        $stmt->execute();
+            $stmt->execute();
 
-        return (int)$this->db->lastInsertId();
+            return (int)$this->db->lastInsertId();
+        } catch (PDOException $e) {
+            if ($e->getCode() === '23000') {
+                throw new RuntimeException("RN07: Conflito de agendamento ou chave estrangeira inválida (verifique quadra/data/horário e equipes).");
+            }
+            throw $e;
+        }
     }
 
     /**
@@ -103,6 +110,7 @@ class PartidaModel
                     p.*,
                     ed.nome AS edicao_nome,
                     ed.ano AS edicao_ano,
+                    ed.status AS edicao_status,
                     ec.nome AS equipe_casa_nome,
                     ec.turma AS equipe_casa_turma,
                     ec.cor_uniforme AS equipe_casa_cor,
@@ -438,14 +446,21 @@ class PartidaModel
 
         $sql = "INSERT INTO eventos_sumula (partida_id, jogador_id, tipo, minuto) 
                 VALUES (:partida_id, :jogador_id, :tipo, :minuto)";
-        $stmt = $this->db->prepare($sql);
-        $stmt->bindValue(':partida_id', $partidaId, PDO::PARAM_INT);
-        $stmt->bindValue(':jogador_id', $jogadorId, PDO::PARAM_INT);
-        $stmt->bindValue(':tipo', $tipo, PDO::PARAM_STR);
-        $stmt->bindValue(':minuto', $minuto, PDO::PARAM_INT);
-        $stmt->execute();
+        try {
+            $stmt = $this->db->prepare($sql);
+            $stmt->bindValue(':partida_id', $partidaId, PDO::PARAM_INT);
+            $stmt->bindValue(':jogador_id', $jogadorId, PDO::PARAM_INT);
+            $stmt->bindValue(':tipo', $tipo, PDO::PARAM_STR);
+            $stmt->bindValue(':minuto', $minuto, PDO::PARAM_INT);
+            $stmt->execute();
 
-        return (int)$this->db->lastInsertId();
+            return (int)$this->db->lastInsertId();
+        } catch (PDOException $e) {
+            if ($e->getCode() === '23000') {
+                throw new RuntimeException("Não foi possível registrar o evento: partida ou atleta inválido.");
+            }
+            throw $e;
+        }
     }
 
     /**

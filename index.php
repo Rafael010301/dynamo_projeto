@@ -96,24 +96,24 @@ if ($edicaoId > 0) {
                 <span class="spinner-grow spinner-grow-sm me-2" role="status"></span>
                 JOGO EM ANDAMENTO &bull; AO VIVO
             </h5>
-            <span class="badge bg-white text-danger fw-bold">Súmula Ativa</span>
+            <span class="badge bg-body-tertiary text-danger fw-bold">Súmula Ativa</span>
         </div>
         <div class="card-body p-4 text-center">
             <?php foreach ($partidasAoVivo as $aovivo): ?>
                 <div class="row align-items-center">
                     <div class="col-md-5">
-                        <h4 class="fw-bold text-dark mb-0"><?= htmlspecialchars($aovivo['equipe_casa_nome'], ENT_QUOTES, 'UTF-8') ?></h4>
-                        <small class="text-muted"><?= htmlspecialchars($aovivo['equipe_casa_turma'], ENT_QUOTES, 'UTF-8') ?></small>
+                        <h4 class="fw-bold text-body mb-0"><?= htmlspecialchars($aovivo['equipe_casa_nome'], ENT_QUOTES, 'UTF-8') ?></h4>
+                        <small class="text-body-secondary"><?= htmlspecialchars($aovivo['equipe_casa_turma'], ENT_QUOTES, 'UTF-8') ?></small>
                     </div>
                     <div class="col-md-2 my-3 my-md-0">
                         <span class="display-4 fw-bold text-danger">
                             <?= $aovivo['gols_casa'] ?> &times; <?= $aovivo['gols_visitante'] ?>
                         </span>
-                        <div class="badge bg-light text-dark border d-block mt-1">Quadra <?= $aovivo['quadra'] ?></div>
+                        <div class="badge bg-body-secondary text-body border d-block mt-1">Quadra <?= $aovivo['quadra'] ?></div>
                     </div>
                     <div class="col-md-5">
-                        <h4 class="fw-bold text-dark mb-0"><?= htmlspecialchars($aovivo['equipe_visitante_nome'], ENT_QUOTES, 'UTF-8') ?></h4>
-                        <small class="text-muted"><?= htmlspecialchars($aovivo['equipe_visitante_turma'], ENT_QUOTES, 'UTF-8') ?></small>
+                        <h4 class="fw-bold text-body mb-0"><?= htmlspecialchars($aovivo['equipe_visitante_nome'], ENT_QUOTES, 'UTF-8') ?></h4>
+                        <small class="text-body-secondary"><?= htmlspecialchars($aovivo['equipe_visitante_turma'], ENT_QUOTES, 'UTF-8') ?></small>
                     </div>
                 </div>
             <?php endforeach; ?>
@@ -125,26 +125,26 @@ if ($edicaoId > 0) {
     <!-- Próximos Confrontos e Resultados Recentes -->
     <div class="col-lg-7">
         <div class="card border-0 shadow-sm mb-4">
-            <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
-                <h5 class="fw-bold mb-0 text-dark">
+            <div class="card-header bg-body-tertiary py-3 d-flex justify-content-between align-items-center">
+                <h5 class="fw-bold mb-0 text-body">
                     <i class="bi bi-calendar-week me-2 text-primary"></i>Próximos Confrontos
                 </h5>
                 <a href="<?= $baseUrl ?>/partidas.php" class="small text-decoration-none">Ver Calendário &raquo;</a>
             </div>
             <div class="card-body p-0">
                 <?php if (empty($proximasPartidas)): ?>
-                    <p class="text-muted p-4 text-center mb-0">Nenhuma partida agendada no momento.</p>
+                    <p class="text-body-secondary p-4 text-center mb-0">Nenhuma partida agendada no momento.</p>
                 <?php else: ?>
                     <div class="list-group list-group-flush">
                         <?php foreach (array_slice($proximasPartidas, 0, 4) as $p): ?>
                             <div class="list-group-item d-flex justify-content-between align-items-center p-3">
                                 <div>
-                                    <span class="badge bg-light text-dark border me-2">
+                                    <span class="badge bg-body-secondary text-body border me-2">
                                         <i class="bi bi-clock me-1"></i><?= date('d/m', strtotime($p['data'])) ?> às <?= substr($p['horario'], 0, 5) ?>
                                     </span>
-                                    <span class="fw-bold text-dark"><?= htmlspecialchars($p['equipe_casa_nome'], ENT_QUOTES, 'UTF-8') ?></span>
-                                    <span class="text-muted small mx-1">x</span>
-                                    <span class="fw-bold text-dark"><?= htmlspecialchars($p['equipe_visitante_nome'], ENT_QUOTES, 'UTF-8') ?></span>
+                                    <span class="fw-bold text-body"><?= htmlspecialchars($p['equipe_casa_nome'], ENT_QUOTES, 'UTF-8') ?></span>
+                                    <span class="text-body-secondary small mx-1">x</span>
+                                    <span class="fw-bold text-body"><?= htmlspecialchars($p['equipe_visitante_nome'], ENT_QUOTES, 'UTF-8') ?></span>
                                 </div>
                                 <span class="badge bg-primary text-uppercase"><?= ucfirst($p['fase']) ?></span>
                             </div>
@@ -156,21 +156,21 @@ if ($edicaoId > 0) {
 
         <!-- Últimos Resultados -->
         <div class="card border-0 shadow-sm">
-            <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
-                <h5 class="fw-bold mb-0 text-dark">
+            <div class="card-header bg-body-tertiary py-3 d-flex justify-content-between align-items-center">
+                <h5 class="fw-bold mb-0 text-body">
                     <i class="bi bi-check-circle-fill me-2 text-success"></i>Últimos Resultados
                 </h5>
                 <a href="<?= $baseUrl ?>/partidas.php" class="small text-decoration-none">Ver Todos &raquo;</a>
             </div>
             <div class="card-body p-0">
                 <?php if (empty($ultimasPartidas)): ?>
-                    <p class="text-muted p-4 text-center mb-0">Nenhuma partida encerrada ainda.</p>
+                    <p class="text-body-secondary p-4 text-center mb-0">Nenhuma partida encerrada ainda.</p>
                 <?php else: ?>
                     <div class="list-group list-group-flush">
                         <?php foreach (array_slice(array_reverse($ultimasPartidas), 0, 4) as $p): ?>
                             <div class="list-group-item d-flex justify-content-between align-items-center p-3">
                                 <div>
-                                    <span class="small text-muted me-2"><?= date('d/m', strtotime($p['data'])) ?></span>
+                                    <span class="small text-body-secondary me-2"><?= date('d/m', strtotime($p['data'])) ?></span>
                                     <span class="fw-semibold"><?= htmlspecialchars($p['equipe_casa_nome'], ENT_QUOTES, 'UTF-8') ?></span>
                                     <span class="badge bg-dark mx-2"><?= $p['gols_casa'] ?> - <?= $p['gols_visitante'] ?></span>
                                     <span class="fw-semibold"><?= htmlspecialchars($p['equipe_visitante_nome'], ENT_QUOTES, 'UTF-8') ?></span>
@@ -188,13 +188,13 @@ if ($edicaoId > 0) {
     <div class="col-lg-5">
         <!-- Grupo A -->
         <div class="card border-0 shadow-sm mb-4">
-            <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
-                <h6 class="fw-bold mb-0 text-dark"><i class="bi bi-trophy text-warning me-2"></i>Líderes Grupo A</h6>
+            <div class="card-header bg-body-tertiary py-3 d-flex justify-content-between align-items-center">
+                <h6 class="fw-bold mb-0 text-body"><i class="bi bi-trophy text-warning me-2"></i>Líderes Grupo A</h6>
                 <a href="<?= $baseUrl ?>/classificacao.php" class="small text-decoration-none">Tabela Completa &raquo;</a>
             </div>
             <div class="card-body p-0">
                 <?php if (empty($lideresGrupoA)): ?>
-                    <p class="text-muted p-3 text-center mb-0 small">Sem jogos computados ainda.</p>
+                    <p class="text-body-secondary p-3 text-center mb-0 small">Sem jogos computados ainda.</p>
                 <?php else: ?>
                     <table class="table table-sm table-hover align-middle mb-0 text-center small">
                         <thead class="table-light">
@@ -227,13 +227,13 @@ if ($edicaoId > 0) {
 
         <!-- Grupo B -->
         <div class="card border-0 shadow-sm mb-4">
-            <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
-                <h6 class="fw-bold mb-0 text-dark"><i class="bi bi-trophy text-info me-2"></i>Líderes Grupo B</h6>
+            <div class="card-header bg-body-tertiary py-3 d-flex justify-content-between align-items-center">
+                <h6 class="fw-bold mb-0 text-body"><i class="bi bi-trophy text-info me-2"></i>Líderes Grupo B</h6>
                 <a href="<?= $baseUrl ?>/classificacao.php" class="small text-decoration-none">Tabela Completa &raquo;</a>
             </div>
             <div class="card-body p-0">
                 <?php if (empty($lideresGrupoB)): ?>
-                    <p class="text-muted p-3 text-center mb-0 small">Sem jogos computados ainda.</p>
+                    <p class="text-body-secondary p-3 text-center mb-0 small">Sem jogos computados ainda.</p>
                 <?php else: ?>
                     <table class="table table-sm table-hover align-middle mb-0 text-center small">
                         <thead class="table-light">
@@ -266,13 +266,13 @@ if ($edicaoId > 0) {
 
         <!-- Destaque Artilharia -->
         <div class="card border-0 shadow-sm">
-            <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
-                <h6 class="fw-bold mb-0 text-dark"><i class="bi bi-fire text-danger me-2"></i>Principais Artilheiros</h6>
+            <div class="card-header bg-body-tertiary py-3 d-flex justify-content-between align-items-center">
+                <h6 class="fw-bold mb-0 text-body"><i class="bi bi-fire text-danger me-2"></i>Principais Artilheiros</h6>
                 <a href="<?= $baseUrl ?>/artilharia.php" class="small text-decoration-none">Ranking &raquo;</a>
             </div>
             <div class="card-body p-0">
                 <?php if (empty($topArtilheiros)): ?>
-                    <p class="text-muted p-3 text-center mb-0 small">Nenhum gol registrado até o momento.</p>
+                    <p class="text-body-secondary p-3 text-center mb-0 small">Nenhum gol registrado até o momento.</p>
                 <?php else: ?>
                     <ul class="list-group list-group-flush small">
                         <?php foreach ($topArtilheiros as $idx => $art): ?>
@@ -280,7 +280,7 @@ if ($edicaoId > 0) {
                                 <div>
                                     <span class="badge bg-warning text-dark me-1"><?= $idx + 1 ?>º</span>
                                     <strong>#<?= $art['numero_camisa'] ?> <?= htmlspecialchars($art['jogador_nome'], ENT_QUOTES, 'UTF-8') ?></strong>
-                                    <div class="text-muted" style="font-size: 0.75rem;"><?= htmlspecialchars($art['equipe_nome'], ENT_QUOTES, 'UTF-8') ?></div>
+                                    <div class="text-body-secondary" style="font-size: 0.75rem;"><?= htmlspecialchars($art['equipe_nome'], ENT_QUOTES, 'UTF-8') ?></div>
                                 </div>
                                 <span class="badge bg-danger rounded-pill fs-6"><?= $art['total_gols'] ?> gol(s)</span>
                             </li>

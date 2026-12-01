@@ -53,10 +53,10 @@ $partidas = $edicaoSelecionadaId > 0 ? $partidaModel->listarPorEdicao($edicaoSel
 
 <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
     <div>
-        <h2 class="h3 fw-bold text-dark mb-1">
+        <h2 class="h3 fw-bold text-body mb-1">
             <i class="bi bi-calendar2-week-fill text-primary me-2"></i>Gerenciamento de Partidas
         </h2>
-        <p class="text-muted mb-0">Agendamento de jogos, prevenção de conflitos de quadra (RN07) e designação de mesários.</p>
+        <p class="text-body-secondary mb-0">Agendamento de jogos, prevenção de conflitos de quadra (RN07) e designação de mesários.</p>
     </div>
     <div class="d-flex gap-2">
         <button type="button" class="btn btn-primary btn-sm shadow-sm" data-bs-toggle="modal" data-bs-target="#modalAgendarPartida">
@@ -70,7 +70,7 @@ $partidas = $edicaoSelecionadaId > 0 ? $partidaModel->listarPorEdicao($edicaoSel
     <div class="card-body p-3">
         <form method="GET" action="<?= $baseUrl ?>/admin/partidas.php" class="row g-2 align-items-center">
             <div class="col-md-4">
-                <label class="form-label small fw-semibold text-muted mb-1">Edição:</label>
+                <label class="form-label small fw-semibold text-body-secondary mb-1">Edição:</label>
                 <select name="edicao_id" class="form-select form-select-sm" onchange="this.form.submit()">
                     <?php foreach ($edicoes as $ed): ?>
                         <option value="<?= $ed['id'] ?>" <?= $ed['id'] == $edicaoSelecionadaId ? 'selected' : '' ?>>
@@ -80,7 +80,7 @@ $partidas = $edicaoSelecionadaId > 0 ? $partidaModel->listarPorEdicao($edicaoSel
                 </select>
             </div>
             <div class="col-md-3">
-                <label class="form-label small fw-semibold text-muted mb-1">Fase:</label>
+                <label class="form-label small fw-semibold text-body-secondary mb-1">Fase:</label>
                 <select name="fase" class="form-select form-select-sm" onchange="this.form.submit()">
                     <option value="">Todas as Fases</option>
                     <option value="grupos" <?= $filtroFase === 'grupos' ? 'selected' : '' ?>>Fase de Grupos</option>
@@ -90,7 +90,7 @@ $partidas = $edicaoSelecionadaId > 0 ? $partidaModel->listarPorEdicao($edicaoSel
                 </select>
             </div>
             <div class="col-md-3">
-                <label class="form-label small fw-semibold text-muted mb-1">Status:</label>
+                <label class="form-label small fw-semibold text-body-secondary mb-1">Status:</label>
                 <select name="status" class="form-select form-select-sm" onchange="this.form.submit()">
                     <option value="">Todos os Status</option>
                     <option value="agendada" <?= $filtroStatus === 'agendada' ? 'selected' : '' ?>>Agendada</option>
@@ -99,7 +99,7 @@ $partidas = $edicaoSelecionadaId > 0 ? $partidaModel->listarPorEdicao($edicaoSel
                 </select>
             </div>
             <div class="col-md-2 text-md-end mt-md-4">
-                <span class="badge bg-light text-dark border p-2">
+                <span class="badge bg-body-secondary text-body border p-2">
                     Total: <strong><?= count($partidas) ?></strong> jogos
                 </span>
             </div>
@@ -111,7 +111,7 @@ $partidas = $edicaoSelecionadaId > 0 ? $partidaModel->listarPorEdicao($edicaoSel
 <div class="card border-0 shadow-sm">
     <div class="card-body p-0">
         <?php if (empty($partidas)): ?>
-            <div class="p-5 text-center text-muted">
+            <div class="p-5 text-center text-body-secondary">
                 <i class="bi bi-calendar-x fs-1 d-block mb-2 text-secondary"></i>
                 Nenhuma partida encontrada para os critérios selecionados.
                 <div class="mt-3">
@@ -139,35 +139,35 @@ $partidas = $edicaoSelecionadaId > 0 ? $partidaModel->listarPorEdicao($edicaoSel
                         <?php foreach ($partidas as $p): ?>
                             <tr>
                                 <td class="ps-3">
-                                    <span class="fw-bold d-block text-dark"><?= date('d/m/Y', strtotime($p['data'])) ?></span>
-                                    <span class="text-muted small"><i class="bi bi-clock me-1"></i><?= substr($p['horario'], 0, 5) ?></span>
+                                    <span class="fw-bold d-block text-body"><?= date('d/m/Y', strtotime($p['data'])) ?></span>
+                                    <span class="text-body-secondary small"><i class="bi bi-clock me-1"></i><?= substr($p['horario'], 0, 5) ?></span>
                                 </td>
                                 <td>
-                                    <span class="badge bg-light text-dark border">
+                                    <span class="badge bg-body-secondary text-body border">
                                         Quadra <?= $p['quadra'] ?>
                                     </span>
                                 </td>
                                 <td>
-                                    <span class="fw-semibold text-dark d-block"><?= ucfirst($p['fase']) ?></span>
+                                    <span class="fw-semibold text-body d-block"><?= ucfirst($p['fase']) ?></span>
                                     <?php if ($p['grupo']): ?>
-                                        <span class="badge <?= $p['grupo'] === 'A' ? 'bg-primary' : 'bg-info text-dark' ?> small">Grupo <?= $p['grupo'] ?></span>
+                                        <span class="badge <?= $p['grupo'] === 'A' ? 'bg-primary' : 'bg-info text-body' ?> small">Grupo <?= $p['grupo'] ?></span>
                                     <?php endif; ?>
                                 </td>
                                 <td>
                                     <div class="d-flex align-items-center gap-2">
-                                        <span class="fw-bold text-dark"><?= htmlspecialchars($p['equipe_casa_nome'], ENT_QUOTES, 'UTF-8') ?></span>
-                                        <span class="badge bg-light text-muted border">vs</span>
-                                        <span class="fw-bold text-dark"><?= htmlspecialchars($p['equipe_visitante_nome'], ENT_QUOTES, 'UTF-8') ?></span>
+                                        <span class="fw-bold text-body"><?= htmlspecialchars($p['equipe_casa_nome'], ENT_QUOTES, 'UTF-8') ?></span>
+                                        <span class="badge bg-body-secondary text-body-secondary border">vs</span>
+                                        <span class="fw-bold text-body"><?= htmlspecialchars($p['equipe_visitante_nome'], ENT_QUOTES, 'UTF-8') ?></span>
                                     </div>
-                                    <small class="text-muted">
+                                    <small class="text-body-secondary">
                                         <?= htmlspecialchars($p['equipe_casa_cor'], ENT_QUOTES, 'UTF-8') ?> x <?= htmlspecialchars($p['equipe_visitante_cor'], ENT_QUOTES, 'UTF-8') ?>
                                     </small>
                                 </td>
                                 <td class="text-center">
                                     <?php if ($p['status'] === 'agendada'): ?>
-                                        <span class="text-muted small">Aguardando</span>
+                                        <span class="text-body-secondary small">Aguardando</span>
                                     <?php else: ?>
-                                        <span class="fs-5 fw-bold text-dark"><?= $p['gols_casa'] ?> - <?= $p['gols_visitante'] ?></span>
+                                        <span class="fs-5 fw-bold text-body"><?= $p['gols_casa'] ?> - <?= $p['gols_visitante'] ?></span>
                                         <?php if ($p['placar_casa_7m'] !== null): ?>
                                             <div class="small text-danger fw-semibold">(7m: <?= $p['placar_casa_7m'] ?>-<?= $p['placar_visitante_7m'] ?>)</div>
                                         <?php endif; ?>
@@ -175,7 +175,7 @@ $partidas = $edicaoSelecionadaId > 0 ? $partidaModel->listarPorEdicao($edicaoSel
                                 </td>
                                 <td>
                                     <?php if (!empty($p['mesario_nome'])): ?>
-                                        <span class="small fw-semibold text-dark"><i class="bi bi-person-badge me-1"></i><?= htmlspecialchars($p['mesario_nome'], ENT_QUOTES, 'UTF-8') ?></span>
+                                        <span class="small fw-semibold text-body"><i class="bi bi-person-badge me-1"></i><?= htmlspecialchars($p['mesario_nome'], ENT_QUOTES, 'UTF-8') ?></span>
                                     <?php else: ?>
                                         <span class="badge bg-warning text-dark">Não atribuído</span>
                                     <?php endif; ?>
@@ -318,7 +318,7 @@ $partidas = $edicaoSelecionadaId > 0 ? $partidaModel->listarPorEdicao($edicaoSel
                         </select>
                     </div>
                 </div>
-                <div class="modal-footer bg-light">
+                <div class="modal-footer bg-body-secondary">
                     <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancelar</button>
                     <button type="submit" class="btn btn-primary btn-sm"><i class="bi bi-calendar-check me-1"></i>Confirmar Agendamento</button>
                 </div>
@@ -339,8 +339,8 @@ $partidas = $edicaoSelecionadaId > 0 ? $partidaModel->listarPorEdicao($edicaoSel
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
                 </div>
                 <div class="modal-body">
-                    <p class="text-muted small mb-2">Confronto selecionado:</p>
-                    <p class="fw-bold text-dark fs-6" id="atribuir_confronto_label"></p>
+                    <p class="text-body-secondary small mb-2">Confronto selecionado:</p>
+                    <p class="fw-bold text-body fs-6" id="atribuir_confronto_label"></p>
 
                     <div class="mb-3">
                         <label class="form-label fw-semibold">Mesário Responsável pela Súmula <span class="text-danger">*</span></label>
@@ -354,7 +354,7 @@ $partidas = $edicaoSelecionadaId > 0 ? $partidaModel->listarPorEdicao($edicaoSel
                         </select>
                     </div>
                 </div>
-                <div class="modal-footer bg-light">
+                <div class="modal-footer bg-body-secondary">
                     <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancelar</button>
                     <button type="submit" class="btn btn-primary btn-sm"><i class="bi bi-check2 me-1"></i>Salvar Atribuição</button>
                 </div>

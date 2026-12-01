@@ -136,16 +136,23 @@ class UsuarioModel
         $sql = "INSERT INTO usuarios (nome, email, senha, perfil, situacao) 
                 VALUES (:nome, :email, :senha, :perfil, :situacao)";
 
-        $stmt = $this->db->prepare($sql);
-        $stmt->bindValue(':nome', $nome, PDO::PARAM_STR);
-        $stmt->bindValue(':email', $email, PDO::PARAM_STR);
-        $stmt->bindValue(':senha', $senhaHash, PDO::PARAM_STR);
-        $stmt->bindValue(':perfil', $perfil, PDO::PARAM_STR);
-        $stmt->bindValue(':situacao', $situacao, PDO::PARAM_STR);
+        try {
+            $stmt = $this->db->prepare($sql);
+            $stmt->bindValue(':nome', $nome, PDO::PARAM_STR);
+            $stmt->bindValue(':email', $email, PDO::PARAM_STR);
+            $stmt->bindValue(':senha', $senhaHash, PDO::PARAM_STR);
+            $stmt->bindValue(':perfil', $perfil, PDO::PARAM_STR);
+            $stmt->bindValue(':situacao', $situacao, PDO::PARAM_STR);
 
-        $stmt->execute();
+            $stmt->execute();
 
-        return (int)$this->db->lastInsertId();
+            return (int)$this->db->lastInsertId();
+        } catch (PDOException $e) {
+            if ($e->getCode() === '23000') {
+                throw new RuntimeException("O e-mail informado já está cadastrado.");
+            }
+            throw $e;
+        }
     }
 
     /**
